@@ -76,8 +76,9 @@ export const team = parseContent(
       position: "Head of Social Media & Marketing",
       category: "lead",
       term: "2026-27",
-      // TODO: her LinkedIn photo is only 100px, which renders soft. Initials block
-      // until a sharper one exists.
+      // From the announcement card rather than her profile: her LinkedIn profile photo is
+      // only 100px, so the card crop is the sharper of the two sources available.
+      photo: "/images/team/lahari-rompicharla.webp",
       linkedin: "https://www.linkedin.com/in/lahari-rompicharla-b94726326/",
       order: 5,
     },
@@ -104,9 +105,13 @@ export const team = parseContent(
     {
       id: "pruthvi-kothawar",
       name: "Pruthvi Kothawar",
-      position: "Head of Events Planning & Ideation",
+      // Co-lead, not Head: the club's LinkedIn announcement lists both names under
+      // "Heads of Events Planning & Ideation", but the split is Head and co-lead.
+      position: "Co-lead, Events Planning & Ideation",
       category: "lead",
       term: "2026-27",
+      // From the Grand Bid Prix gallery, where he anchored: his LinkedIn profile photo
+      // shows him working at a laptop with his face turned down.
       photo: "/images/team/pruthvi-kothawar.webp",
       linkedin: "https://www.linkedin.com/in/pruthvi-kothawar-2022b9421/",
       order: 8,

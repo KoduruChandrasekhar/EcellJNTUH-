@@ -260,6 +260,27 @@ export async function getCaseStudies(limit?: number) {
   return limit ? ordered.slice(0, limit) : ordered;
 }
 
+/**
+ * The club's story as an ordered run of moments, each paired with its event's poster.
+ *
+ * Built here rather than in the component so the page stays a renderer: the milestone
+ * list and the events are two separate content files, and joining them is a data job.
+ */
+export async function getJourney() {
+  const sorted = [...about.milestones].sort((a, b) => a.date.localeCompare(b.date));
+  return sorted.map((milestone) => {
+    const event = milestone.eventSlug
+      ? events.find((e) => e.slug === milestone.eventSlug)
+      : undefined;
+    return {
+      ...milestone,
+      poster: event?.poster,
+      posterAlt: event?.posterAlt,
+      accent: event?.accent,
+    };
+  });
+}
+
 export async function getPartners() {
   return [...partners].sort((a, b) => a.order - b.order);
 }

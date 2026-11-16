@@ -18,6 +18,7 @@ import { Countdown } from "@/components/sections/Countdown";
 import { EventCard } from "@/components/sections/EventCard";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { EventRecap } from "@/components/sections/EventRecap";
+import { Journey } from "@/components/sections/Journey";
 import { HeroComposition } from "@/components/sections/HeroComposition";
 import { InstagramFeed } from "@/components/sections/InstagramFeed";
 import { NextEventChip } from "@/components/sections/NextEventChip";
@@ -31,6 +32,7 @@ import {
   getPartners,
   getCaseStudies,
   getInstagramFeed,
+  getJourney,
   getPastEvents,
   getRecentRecaps,
   getSiteConfig,
@@ -55,6 +57,7 @@ export default async function HomePage() {
     feed,
     recaps,
     studies,
+    journey,
   ] = await Promise.all([
     getSiteConfig(),
     getStats(),
@@ -68,6 +71,7 @@ export default async function HomePage() {
     getInstagramFeed(4),
     getRecentRecaps(2),
     getCaseStudies(4),
+    getJourney(),
   ]);
 
   const sessions = flagship ? await getSubEvents(flagship.slug) : [];
@@ -324,6 +328,26 @@ export default async function HomePage() {
             <p className="text-body-2 mt-5 max-w-lg">The last couple of events, in pictures.</p>
           </Reveal>
           <EventRecap recaps={recaps} />
+        </section>
+      ) : null}
+
+      {/* ----------------------------------------------------- the journey */}
+      {journey.length > 0 ? (
+        <section className="bg-surface-2 border-line-soft section-y overflow-x-clip border-y">
+          <div className="container-site">
+            <Reveal>
+              <SectionEyebrow>Since 2024</SectionEyebrow>
+              <SplitHeadline solid="The" outline="Journey" size="title" className="mt-3" />
+              <p className="text-body-2 mt-5 max-w-lg">
+                Every event the club has run, in order. Scroll sideways.
+              </p>
+            </Reveal>
+          </div>
+          {/* Full-bleed: the strip runs past the container so it reads as continuing
+              off-screen rather than stopping at a margin. */}
+          <div className="container-site fade-edge-r">
+            <Journey moments={journey} />
+          </div>
         </section>
       ) : null}
 

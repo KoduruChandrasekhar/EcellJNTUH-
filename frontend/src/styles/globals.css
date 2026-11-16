@@ -600,21 +600,6 @@
     0 0 60px color-mix(in srgb, var(--color-brand-blue) 22%, transparent);
 }
 
-/* Each letter rides a slow wave. Staggering the delay per letter turns a row of bobbing
-   glyphs into a wave travelling across the word. Transform only — no layout, no jitter. */
-@keyframes wordmark-wave {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate3d(0, -0.055em, 0) rotate(-0.6deg);
-  }
-  75% {
-    transform: translate3d(0, 0.045em, 0) rotate(0.5deg);
-  }
-}
-
 /* Colour cycle for the wordmark. Theme-aware: on paper it runs ink -> blue, because
    yellow text on paper fails contrast; on night it can use the full brand yellow. */
 @keyframes wordmark-hue {
@@ -630,11 +615,35 @@
   }
 }
 
+/* The wordmark animates twice over, and neither part loops in place.
+   
+   A per-letter wave used to run forever here. It read as the club's name wobbling rather
+   than as motion design: every letter bobbed on its own stagger, so the baseline never
+   settled. Replaced with:
+   
+   1. `wordmark-rise` — a one-time entrance. Each letter lifts into place, staggered by
+      the delay the component sets, so the name assembles itself on load and then holds
+      perfectly still. `both` keeps the final frame, so nothing drifts afterwards.
+   2. `wordmark-hue` — the colour cycle, which keeps running. Because it shares the same
+      per-letter stagger, the colour travels across the word as a wave. That is movement
+      you read as alive without a single pixel of geometry shifting. */
+/* Transform only — never opacity. The same rule page-enter follows: a letter parked at
+   opacity 0 is a letter nobody can read if the animation is delayed, cancelled or never
+   starts, and it does not count as painted for LCP either. A slide cannot fail that way,
+   because its worst case is simply "in the wrong place for 600ms". */
+@keyframes wordmark-rise {
+  from {
+    transform: translate3d(0, 0.42em, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .wordmark-letter {
   animation:
-    wordmark-wave 3.2s ease-in-out infinite,
+    wordmark-rise 620ms var(--ease-out-brand) both,
     wordmark-hue 7.5s ease-in-out infinite;
-  will-change: transform;
 }
 
 /* A brand-coloured sheen sweeping across the wordmark every few seconds. */
@@ -773,6 +782,19 @@
 
 .page-enter {
   animation: page-enter 280ms var(--ease-out-brand) both;
+}
+
+/* ---------------------------------------------------------------------
+   The journey filmstrip. Snapping and the hidden scrollbar come from .snap-rail above;
+   only the edge treatment is new.
+   --------------------------------------------------------------------- */
+/* The edge of the strip fades into the page, so it reads as continuing past the fold
+   rather than stopping at a hard crop. Masked, not a gradient overlay, so it works on
+   paper and on night without a second rule. */
+@supports (mask-image: linear-gradient(black, black)) {
+  .fade-edge-r {
+    mask-image: linear-gradient(to right, black calc(100% - 5rem), transparent);
+  }
 }
 
 /* ---------------------------------------------------------------------

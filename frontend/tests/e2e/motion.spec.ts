@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 /**
+ * Serial, not parallel.
+ *
+ * The two reveal sweeps each scroll the entire home page a quarter-viewport at a time
+ * while thirty-odd lazy images decode. Run side by side on two workers they starve each
+ * other of frames, the IntersectionObserver callbacks fall behind, and the sweep times
+ * out — on a page where every reveal in fact fires, as running either one alone shows.
+ * That is the machine being busy, not the site being broken, so the honest fix is to stop
+ * them competing rather than to keep raising the timeout until the red goes away.
+ */
+test.describe.configure({ mode: "serial" });
+
+/**
  * Motion correctness.
  *
  * Scroll-triggered animations start hidden, so a broken trigger doesn't throw an error —
