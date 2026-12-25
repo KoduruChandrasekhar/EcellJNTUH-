@@ -20,46 +20,53 @@ export const instagramPosts = parseContent(
   z.array(instagramPostSchema),
   [
     {
-      id: "DewZ1bsmRu4",
-      permalink: "https://www.instagram.com/p/DewZ1bsmRu4/",
+      id: "DhDQBq8Ehrh",
+      permalink: "https://www.instagram.com/p/DhDQBq8Ehrh/",
       caption:
-        "Continuing our unicorn startup series with the story, strategy and business behind CRED.",
+        "No investors? No problem. Your first investment doesn't have to come from someone else. Start small, find customers, reinvest and repeat.",
       mediaType: "CAROUSEL_ALBUM",
-      image: "/images/instagram/DewZ1bsmRu4.webp",
+      image: "/images/instagram/DhDQBq8Ehrh.webp",
       width: 516,
       height: 640,
-      postedAt: "2026-10-21T12:00:00+05:30",
+      postedAt: "2026-12-17T12:00:00+05:30",
     },
     {
-      id: "Deec8snN3b_",
-      permalink: "https://www.instagram.com/reel/Deec8snN3b_/",
-      caption: "And just like that… Grand Bid Prix takes the chequered flag.",
-      mediaType: "VIDEO",
-      image: "/images/instagram/Deec8snN3b_.webp",
-      width: 360,
-      height: 640,
-      postedAt: "2026-10-14T12:00:00+05:30",
-    },
-    {
-      id: "DecBQ66mQS4",
-      permalink: "https://www.instagram.com/p/DecBQ66mQS4/",
+      id: "DfMtTGVtkBA",
+      permalink: "https://www.instagram.com/reel/DfMtTGVtkBA/",
       caption:
-        "The bids were bold, the competition was fierce. Congratulations to our top three teams.",
-      mediaType: "CAROUSEL_ALBUM",
-      image: "/images/instagram/DecBQ66mQS4.webp",
-      width: 485,
-      height: 640,
-      postedAt: "2026-10-13T12:00:00+05:30",
-    },
-    {
-      id: "DeZUJ45NI8f",
-      permalink: "https://www.instagram.com/reel/DeZUJ45NI8f/",
-      caption: "Bidding fast, driving faster. That's a wrap on Grand Bid Prix.",
+        "Leading the charge, raising the bar and taking E-Cell to greater heights. Meet our President — Naishika, the one calling the shots.",
       mediaType: "VIDEO",
-      image: "/images/instagram/DeZUJ45NI8f.webp",
+      image: "/images/instagram/DfMtTGVtkBA.webp",
       width: 640,
       height: 360,
-      postedAt: "2026-10-12T12:00:00+05:30",
+      postedAt: "2026-11-01T12:00:00+05:30",
+    },
+    // The two below were both posted on 31 October. The logged-out grid gives the day but
+    // not the time, so both carry the same placeholder 12:00 rather than a made-up one;
+    // `getInstagramFeed` sorts with `localeCompare`, which returns 0 for equal strings, and
+    // `Array.prototype.sort` is stable — so the order written here is the order rendered,
+    // and it matches the order they appear on the grid. The real sync replaces both.
+    {
+      id: "DfKJDITNAp3",
+      permalink: "https://www.instagram.com/reel/DfKJDITNAp3/",
+      caption:
+        "From ideas to execution, from vision to action. Meet our new Vice President — Supraja, leading the way forward.",
+      mediaType: "VIDEO",
+      image: "/images/instagram/DfKJDITNAp3.webp",
+      width: 640,
+      height: 360,
+      postedAt: "2026-10-31T12:00:00+05:30",
+    },
+    {
+      id: "DfJraQPtP32",
+      permalink: "https://www.instagram.com/reel/DfJraQPtP32/",
+      caption:
+        "From numbers to negotiations, from budgets to logistics. Meet our Finance & Logistics Head — Rahul, keeping everything on point.",
+      mediaType: "VIDEO",
+      image: "/images/instagram/DfJraQPtP32.webp",
+      width: 640,
+      height: 360,
+      postedAt: "2026-10-31T12:00:00+05:30",
     },
   ],
   "instagram.ts",

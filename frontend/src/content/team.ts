@@ -105,8 +105,13 @@ export const team = parseContent(
     {
       id: "pruthvi-kothawar",
       name: "Pruthvi Kothawar",
-      // Co-lead, not Head: the club's LinkedIn announcement lists both names under
-      // "Heads of Events Planning & Ideation", but the split is Head and co-lead.
+      // Co-lead, not Head, on the club's own instruction. Both of its public
+      // announcements say otherwise — the LinkedIn post groups the two names under
+      // "Heads of Events Planning & Ideation", and the Instagram reveal reel of
+      // 28 Oct 2026 (DfEYAfQNgHY) opens "Meet our Events Planning & Ideation Heads —
+      // Srija and Pruthvi". The real split is Head (Srija) and co-lead.
+      // TODO: confirm — if the club would rather match its own posts, this becomes
+      // "Head of Events Planning & Ideation".
       position: "Co-lead, Events Planning & Ideation",
       category: "lead",
       term: "2026-27",

@@ -15,6 +15,20 @@ export const caseStudies = parseContent(
   z.array(caseStudySchema),
   [
     {
+      id: "bootstrapping",
+      subject: "Bootstrapping",
+      title: "Building a business without investors",
+      summary:
+        "Can you build a successful business without millions in funding? Turns out you can — your first investment doesn't have to come from someone else. Start small, find customers, reinvest, repeat.",
+      image: "/images/case-studies/DhDQBq8Ehrh.webp",
+      imageAlt:
+        "Case study cover: Building a business without investors, in yellow on rust red, beside a halftone figure in a suit with a lightbulb for a head",
+      width: 1080,
+      height: 1339,
+      url: "https://www.instagram.com/p/DhDQBq8Ehrh/",
+      publishedAt: "2026-12-17T12:00:00+05:30",
+    },
+    {
       id: "cred",
       subject: "CRED",
       title: "The CRED paradox",
