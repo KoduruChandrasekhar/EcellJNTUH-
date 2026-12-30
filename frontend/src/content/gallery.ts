@@ -2,7 +2,9 @@ import { galleryAlbumSchema, parseContent } from "./schema";
 import { z } from "zod";
 
 /**
- * One album per event that has photographs.
+ * One album per event that has photographs, plus the occasional album for something the
+ * club took part in rather than ran — those carry no `eventSlug`, because there is no
+ * event of ours for them to point at.
  *
  * Events without photos simply have no album — the gallery shows what exists rather than
  * padding itself with poster screenshots, and the Gallery page has a designed empty state
@@ -329,6 +331,27 @@ export const gallery = parseContent(
           alt: "A group of participants turning to the camera from their seats, grinning, at the close of the day",
           width: 720,
           height: 540,
+        },
+      ],
+    },
+    {
+      // No `eventSlug`: this was an industry visit two E-Cell members attended, not an
+      // event the club ran. The rest of the carousel on Instagram is group photography of
+      // the wider delegation, so only this one frame is ours to show — and it has nobody
+      // in it, which is the point: it cannot imply a contingent that did not go.
+      slug: "amaravati-industry-visit",
+      title: "Quantum Valley and Amaravati — industry visit",
+      // The club posted this on 28 December 2026 covering a two-day visit; the post does
+      // not give the days themselves.
+      // TODO: confirm the actual visit dates with the two members who went.
+      date: "2026-12-28T12:00:00+05:30",
+      cover: "/images/gallery/amaravati-industry-visit/quantum-valley-lab.webp",
+      images: [
+        {
+          src: "/images/gallery/amaravati-industry-visit/quantum-valley-lab.webp",
+          alt: "Two cryostats branded QBIT Force standing on frames in a quantum computing lab at Quantum Valley, with control electronics and coolant lines running between them",
+          width: 1600,
+          height: 1212,
         },
       ],
     },

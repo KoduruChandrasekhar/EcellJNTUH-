@@ -20,6 +20,17 @@ export const instagramPosts = parseContent(
   z.array(instagramPostSchema),
   [
     {
+      id: "Dhft5v3kTws",
+      permalink: "https://www.instagram.com/p/Dhft5v3kTws/",
+      caption:
+        "Two days of industry exposure: quantum processors and incubation plans at Quantum Valley, Amaravati's development through the APCRDA's 3D digital twin, and the launch of Red Balloon Aerospace at Vignan University.",
+      mediaType: "CAROUSEL_ALBUM",
+      image: "/images/instagram/Dhft5v3kTws.webp",
+      width: 640,
+      height: 485,
+      postedAt: "2026-12-28T12:00:00+05:30",
+    },
+    {
       id: "DhDQBq8Ehrh",
       permalink: "https://www.instagram.com/p/DhDQBq8Ehrh/",
       caption:
@@ -41,11 +52,9 @@ export const instagramPosts = parseContent(
       height: 360,
       postedAt: "2026-11-01T12:00:00+05:30",
     },
-    // The two below were both posted on 31 October. The logged-out grid gives the day but
-    // not the time, so both carry the same placeholder 12:00 rather than a made-up one;
-    // `getInstagramFeed` sorts with `localeCompare`, which returns 0 for equal strings, and
-    // `Array.prototype.sort` is stable — so the order written here is the order rendered,
-    // and it matches the order they appear on the grid. The real sync replaces both.
+    // Times are placeholder noon throughout: the logged-out grid gives the day a post went
+    // up but never the time, and a made-up time would read as fact. The real sync replaces
+    // all of these with the API's own timestamps.
     {
       id: "DfKJDITNAp3",
       permalink: "https://www.instagram.com/reel/DfKJDITNAp3/",
@@ -53,17 +62,6 @@ export const instagramPosts = parseContent(
         "From ideas to execution, from vision to action. Meet our new Vice President — Supraja, leading the way forward.",
       mediaType: "VIDEO",
       image: "/images/instagram/DfKJDITNAp3.webp",
-      width: 640,
-      height: 360,
-      postedAt: "2026-10-31T12:00:00+05:30",
-    },
-    {
-      id: "DfJraQPtP32",
-      permalink: "https://www.instagram.com/reel/DfJraQPtP32/",
-      caption:
-        "From numbers to negotiations, from budgets to logistics. Meet our Finance & Logistics Head — Rahul, keeping everything on point.",
-      mediaType: "VIDEO",
-      image: "/images/instagram/DfJraQPtP32.webp",
       width: 640,
       height: 360,
       postedAt: "2026-10-31T12:00:00+05:30",
